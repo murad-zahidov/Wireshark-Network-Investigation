@@ -1,0 +1,6 @@
+# Network Traffic Analysis lab - Suricata rules (tested against the lab PCAP)
+alert dns any any -> any 53 (msg:"LAB IOC DNS query for payload host savory.com.bd"; dns.query; content:"savory.com.bd"; nocase; sid:1000001; rev:1;)
+alert http any any -> any any (msg:"LAB HTTP image/png response without PNG signature"; flow:established,to_client; http.content_type; content:"image/png"; file.data; content:!"|89 50 4e 47 0d 0a 1a 0a|"; depth:8; sid:1000002; rev:1;)
+alert http any any -> any any (msg:"LAB HTTP encrypted Ztvfo.png payload header"; flow:established,to_client; file.data; content:"|1e 3c f8 64 69 6b 70 6b|"; depth:8; sid:1000003; rev:1;)
+alert tcp any any -> any [25,587] (msg:"LAB Possible AgentTesla/OriginLogger SMTP exfiltration subject PW_"; flow:established,to_server; content:"Subject|3a| PW_"; sid:1000004; rev:1;)
+alert tls any any -> any any (msg:"LAB INFO External IP lookup api.ipify.org"; tls.sni; content:"api.ipify.org"; nocase; sid:1000005; rev:1;)

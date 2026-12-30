@@ -66,10 +66,6 @@ A valid PNG starts with `89 50 4E 47`. This file starts with `1E 3C F8 64`. XOR 
 
 ![SMTP stream](Evidence/Screenshots/15-smtp-stream.png)
 
-## ✅ Validation
-
-The XOR key and the SHA256 hashes of both the encrypted and decrypted files match [Unit 42's published IoC file](https://github.com/pan-unit42/tweets/blob/master/2023-01-05-IOCs-from-Agent-Tesla-variant-infection.txt).
-
 ## 📂 Detailed Analysis
 
 | Document | What it covers |
@@ -80,7 +76,7 @@ The XOR key and the SHA256 hashes of both the encrypted and decrypted files matc
 | [Payload Analysis](Analysis/Payload-Analysis.md) | Hashing, VirusTotal, XOR decryption, PE metadata |
 | [SMTP Analysis](Analysis/SMTP-Analysis.md) | Exfiltration session and stolen data |
 | [Indicators of Compromise](IOCs/Indicators.md) | Network, file and email IoCs |
-| [SOC Incident Report (PDF, Azerbaijani)](Reports/SOC_Incident_Report.pdf) | Full incident report |
+| [Incident Report (Azerbaijani)](Reports/Incident-Report-AZ.md) | Full report |
 
 ## 🎯 Top Indicators
 
@@ -148,7 +144,7 @@ nbns or smb          # host name
 
 ## ⚠️ Limitations
 
-- No endpoint telemetry, so the PCAP does not show the initial vector, the loader process or persistence. Unit 42 reports a malspam `.iso` attachment with an `.exe` loader, and an infection that restarts after reboot or logon.
+- No endpoint telemetry: the initial infection vector, the loader process and persistence are unknown.
 - The decrypted DLL was not deobfuscated or executed.
 - Family attribution relies on Unit 42 and the format of the exfiltration email.
 
@@ -160,7 +156,6 @@ nbns or smb          # host name
 
 - [Unit 42 Wireshark Quiz, January 2023](https://unit42.paloaltonetworks.com/january-wireshark-quiz/)
 - [Unit 42 Quiz Answers](https://unit42.paloaltonetworks.com/january-wireshark-quiz-answers/)
-- [Unit 42 IoC file for this infection](https://github.com/pan-unit42/tweets/blob/master/2023-01-05-IOCs-from-Agent-Tesla-variant-infection.txt)
 - [MITRE ATT&CK](https://attack.mitre.org/)
 
 ## 👤 Author
