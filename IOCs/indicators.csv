@@ -1,0 +1,19 @@
+type,value,context,confidence
+domain,savory.com.bd,Payload hosting (likely compromised legitimate site),high
+ipv4,45.56.99.101,Payload server (HTTP/80),high
+url,http://savory.com.bd/sav/Ztvfo.png,Encrypted payload download,high
+filename,Ztvfo.png,Encrypted payload disguised as PNG,medium
+sha256,90d977ca0a3331d78005912d2b191d26e33fa2c6ef17602d6173164ba83fd85e,Ztvfo.png (encrypted),high
+sha1,aaaad89801568b12106b8e3b6c0416c36710107a,Ztvfo.png (encrypted),high
+md5,b559c03278a6148404bcf3cd89656848,Ztvfo.png (encrypted),high
+sha256,3883d374ba0736254a89e310b86f3c3769adcaed471b103b5c0a8a2f16cf5c8d,Decrypted Gdbtshcw.dll,high
+sha1,c22f646bf95c657518c6770a076f9217bc967d10,Decrypted Gdbtshcw.dll,high
+md5,2579fae29cf9aeb9ee3e64313acf8b8d,Decrypted Gdbtshcw.dll,high
+filename,Gdbtshcw.dll,Internal .NET assembly name,medium
+domain,mail.transgear.in,SMTP server used for exfiltration,high
+ipv4,204.11.58.28,SMTP server (TCP/587; shared hosting),medium
+email,marketing@transgear.in,SMTP login and sender (likely compromised account),high
+email,zaritkt@arhitektondizajn.com,Exfiltration recipient,high
+email_subject,PW_windows11user/DESKTOP-WIN11PC,Pattern PW_<user>/<host>,high
+domain,api.ipify.org,Legitimate public-IP service abused; do not block on its own,low
+ja3,3b5074b1b5d032e5620f69f9f700ff0e,TLS client to api.ipify.org; also used by legitimate apps,low
